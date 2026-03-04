@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | EduStream</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">Edu<span>Stream</span> Admin</div>
+        <button class="btn-view" onclick="location.href='index.html'">🏠 กลับ</button>
+    </nav>
+    <main class="container" style="padding-top:30px;">
+        <div class="glass-card">
+            <h3 style="margin-bottom:15px;">➕ เพิ่มวิชาใหม่</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <input type="text" id="courseTitle" placeholder="ชื่อวิชา" style="padding:12px; border-radius:10px; border:1px solid #ddd;">
+                <input type="text" id="courseDesc" placeholder="คำอธิบาย" style="padding:12px; border-radius:10px; border:1px solid #ddd;">
+                <input type="text" id="courseIcon" placeholder="อีโมจิไอคอน" style="padding:12px; border-radius:10px; border:1px solid #ddd;">
+                <button class="btn-add" onclick="saveCourse()">💾 บันทึก</button>
+            </div>
+        </div>
+        <h3 style="margin: 20px 0;">🗑️ จัดการวิชาที่มีอยู่</h3>
+        <div id="adminList"></div>
+    </main>
+    <script src="script.js"></script>
+    <script>window.onload = displayAdminList;</script>
+</body>
+</html>

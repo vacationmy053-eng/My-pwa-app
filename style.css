@@ -1,0 +1,48 @@
+:root {
+    --bg: #f8faff; --card-bg: #ffffff; --text: #2d3436;
+    --primary: #00a8ff; --shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+body.dark-mode {
+    --bg: #121212; --card-bg: #1e1e1e; --text: #e0e0e0;
+    --shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: var(--bg); color: var(--text); transition: 0.3s; overflow-x: hidden; }
+
+/* Navbar */
+.navbar { 
+    position: sticky; top: 0; display: flex; justify-content: space-between; 
+    align-items: center; padding: 1rem 5%; background: var(--bg); z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.logo span { color: var(--primary); font-weight: bold; }
+
+/* Grid & Layout */
+.container { padding: 0 5%; max-width: 1200px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px 0; }
+
+/* Cards & Components */
+.course-card { 
+    background: var(--card-bg); padding: 30px; border-radius: 20px; 
+    box-shadow: var(--shadow); text-align: center; transition: 0.2s;
+}
+.glass-card { background: var(--card-bg); padding: 25px; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 20px; }
+
+/* Buttons */
+.btn-view, .btn-add { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+.theme-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+/* Lesson Page Specifics */
+.reader-body { padding: 40px 5% 150px; max-width: 800px; margin: 0 auto; }
+.fab-edit { 
+    position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; 
+    border-radius: 50%; background: var(--primary); color: white; border: none; 
+    font-size: 24px; box-shadow: 0 8px 20px rgba(0,168,255,0.3); z-index: 99; cursor: pointer;
+}
+
+/* Edit Mode Overrides */
+.editing-mode .navbar { display: none; }
+.editing-mode .reader-body { padding-top: 80px; }
+.editing-mode #editor { padding-bottom: 500px; min-height: 400px; outline: none; }
